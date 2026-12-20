@@ -20,10 +20,6 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}button,input,textarea,select{font:inherit;color:inherit}</style>
-</head>
-<body>
-<meta name="claude:search" content="패션디자이너 지망생의 웹 포트폴리오. 오른쪽에서 번지는 안개와 칼로 그은 듯한 가는 빛줄기가 있는 검은 화면 가운데에 흐린 연도 타임라인과 WORKS, CV, INFO 메뉴가 놓이고, 누르면 작품 목록, 작품별 상세 사진, 이력, 소개와 연락처 화면이 따로 열린다. 테크노 포스터와 아카이브 도록 같은 분위기. 패션 포트폴리오, 룩북 아카이브 사이트와 비슷한 화면.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+KR:wght@400;500&display=swap">
@@ -37,10 +33,7 @@
   --dim:#8b9188;
   --line:rgba(226,236,224,.2);
   --faint:rgba(226,236,224,.09);
-  --board:#e8e5dc;
-  --board-ink:#111110;
   --plate:#141414;
-  --danger:#ff8a7a;
   --font-ui:"Inter Tight","Helvetica Neue",Helvetica,Arial,"Noto Sans KR",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   color-scheme:dark;
@@ -73,7 +66,7 @@ a{color:inherit;text-decoration:none}
 .top{align-items:baseline}
 .top a:hover{opacity:.7}
 .top .r a[aria-current="page"]{font-weight:700}
-.claude-tags{display:flex;gap:6px;align-items:center;margin-top:8px;--claude-height:24px;--claude-font-family:var(--font-ui);--claude-color:var(--ink);--claude-background:var(--bg)}
+.top div.r::after{content:"";margin-top:8px} /* keeps the header height it had when it held share buttons */
 
 main{flex:1;display:flex;flex-direction:column}
 .view{flex:1;display:flex;flex-direction:column}
@@ -107,14 +100,6 @@ main{flex:1;display:flex;flex-direction:column}
 .tab:hover,.tab[aria-selected="true"]{color:var(--ink)}
 .tab[aria-selected="true"]::before{content:"";display:inline-block;width:4px;height:4px;background:currentColor;margin-right:6px;vertical-align:2px}
 
-.edit-link{background:none;border:0;padding:0;color:var(--dim);font-family:var(--font-mono);font-size:10.5px;text-decoration:underline;text-underline-offset:3px}
-.edit-link:hover{color:var(--ink)}
-.btn{border:0;background:var(--board);color:var(--board-ink);border-radius:0;padding:6px 12px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.btn:hover{background:#fff}
-.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
-.btn.danger{background:none;color:var(--danger);box-shadow:inset 0 0 0 1px currentColor}
-.btn:disabled{opacity:.4;cursor:default}
 
 /* works grid: catalogue covers */
 .covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(470px,100%),1fr));gap:clamp(20px,3vw,36px)}
@@ -124,32 +109,17 @@ main{flex:1;display:flex;flex-direction:column}
 .xthumb{position:relative;display:block;width:100%;aspect-ratio:3/4;border:0;padding:8px;background:#1b1b1b;box-shadow:0 0 0 1px rgba(226,236,224,.06);overflow:hidden;color:var(--dim);transition:box-shadow .2s}
 .xlink:hover .xthumb{box-shadow:0 0 0 1px rgba(226,236,224,.3)}
 .x-item{display:flex;flex-direction:column;gap:6px}
-.x-field{margin-top:14px;width:100%;max-width:56ch}
-.x-sec .x-field{margin-top:0;max-width:none}
-.x-field textarea{min-height:0}
-.x-save{display:flex;gap:12px;align-items:center;margin-top:10px}
-.x-note{font-size:12px;color:var(--dim)}
 .x-sec-desc{margin:0;max-width:62ch}
 .x-sec{display:flex;flex-direction:column;gap:clamp(12px,2vw,20px)}
 .x-sec+.x-sec{margin-top:clamp(28px,5vw,48px)}
 .x-sec-h{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--dim)}
 .x-sec-h b{color:var(--ink);font-size:14px;font-weight:700}
-.x-ctl{display:flex;gap:14px;justify-content:flex-end}
-.x-ctl button{border:0;background:none;padding:2px 0;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
-.x-ctl button:hover:not(:disabled){color:var(--ink)}
-.x-ctl button:disabled{opacity:.25;cursor:default}
-.x-ctl button.armed{color:#e8a39a}
 .xthumb img{width:100%;height:100%;object-fit:cover;display:block}
-.xbox.xnone .xthumb{background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:300}
-.xbox.xnone .xlink:hover .xthumb{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
 .xcount{position:absolute;right:12px;bottom:12px;font:11px var(--font-mono);color:var(--ink);background:rgba(0,0,0,.6);padding:1px 5px}
 .xcap{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
 .xcap .xlabel{color:var(--ink)}
 .xlink{display:block}
 .xright{display:flex;gap:10px;align-items:baseline}
-.xcap .edit-link{font-size:10.5px;text-transform:none;letter-spacing:0}
-.xadd{border:0;background:none;color:var(--dim);font-size:11px;padding:0;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
-.xadd:hover{color:var(--ink)}
 .card{display:flex;flex-direction:column;gap:12px;min-width:0}
 .cover{margin:0;background:url("fabric-frame.webp?v=5") center/100% 100% no-repeat;color:var(--ink);aspect-ratio:708/1004;padding:13% 13% 0;display:flex;flex-direction:column;position:relative;transition:transform .3s;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
 .card:hover .cover{transform:translateY(-3px)}
@@ -206,13 +176,9 @@ main{flex:1;display:flex;flex-direction:column}
 .d-img{border:0;padding:0;background:var(--plate);display:block;width:100%;position:relative}
 .d-img img{width:100%;height:auto;display:block}
 .d-img .no{position:absolute;left:8px;bottom:6px;font-family:var(--font-mono);font-size:10px;color:#fff;mix-blend-mode:difference}
-.d-img.drop,.d-add.drop{outline:1px dashed var(--dim);outline-offset:4px}
-.d-add{border:0;background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim);padding:40px 12px;text-align:center;font-size:12px}
-.d-add:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--dim)}
 .d-nav{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;text-transform:uppercase}
 .d-nav a{color:var(--dim)}
 .d-nav a:hover{color:var(--ink)}
-.uploading{color:var(--dim);font-family:var(--font-mono);font-size:11px;padding:12px 0}
 
 /* CV */
 .cv-group{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;padding-block:16px;border-top:1px solid var(--line)}
@@ -230,7 +196,6 @@ main{flex:1;display:flex;flex-direction:column}
 .cv-note{color:var(--dim);font-size:12.5px}
 .cv-link{display:inline-block;margin-top:6px;background:none;border:0;padding:0 0 2px;color:var(--ink);font:inherit;font-size:12.5px;border-bottom:1px solid var(--dim);cursor:pointer}
 .cv-link:hover{opacity:.7}
-.cert-state{display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:12px;color:var(--dim)}
 
 /* info */
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:clamp(28px,6vw,90px);align-items:start}
@@ -238,7 +203,6 @@ main{flex:1;display:flex;flex-direction:column}
 .kname{color:var(--dim);font-size:12px;margin-bottom:14px}
 .statement{margin:0;max-width:30em;font-size:clamp(15px,1.6vw,18px);line-height:1.85;white-space:pre-line;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;letter-spacing:-.01em;color:var(--fg,#e8e8e8)}
 .statement::first-line{font-size:1.35em;font-weight:600;line-height:2.2;letter-spacing:-.02em}
-.placeholder{color:var(--dim)}
 .call{background:#1b1b1b;color:var(--ink);padding:14px;position:relative;font-family:var(--font-mono);font-size:12px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;column-gap:22px;box-shadow:0 0 0 1px rgba(226,236,224,.06);min-height:280px;padding:18px;font-size:13px}
 .call-head{grid-row:1/3;display:flex;flex-direction:column;justify-content:space-between;gap:16px;font-family:var(--font-ui)}
 .call-head span{writing-mode:vertical-rl;white-space:nowrap}
@@ -250,7 +214,6 @@ main{flex:1;display:flex;flex-direction:column}
 .copy{background:none;border:0;padding:0 0 0 6px;color:var(--dim);font-size:11px;font-family:var(--font-mono)}
 .copy:hover{color:var(--ink)}
 .call-foot{margin-top:10px;display:flex;justify-content:flex-end}
-.call .edit-link{color:var(--dim)}
 .ig-link{color:var(--ink);border-bottom:1px solid var(--dim);padding-bottom:1px}
 .ig-link:hover{opacity:.7}
 
@@ -263,36 +226,6 @@ footer .r{display:flex;gap:18px;text-transform:uppercase}
 footer a{color:var(--ink)}
 footer a:hover{opacity:.7}
 
-/* dialogs */
-dialog{border:0;background:#141414;color:var(--ink);border-radius:0;padding:0;width:min(580px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-shadow:0 0 0 1px var(--line)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-.dlg{display:flex;flex-direction:column;gap:14px;padding:20px}
-.dlg h3{margin:0;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.field.wide{grid-column:1/-1}
-.field label{font-family:var(--font-mono);font-size:10px;color:var(--dim)}
-.field input,.field textarea,.field select{border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg);border-radius:0;padding:8px 9px;font-size:13.5px;min-width:0;width:100%}
-.field textarea{min-height:110px;resize:vertical;line-height:1.6}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--ink)}
-@media (max-width:460px){.fields{grid-template-columns:1fr}}
-.dz{box-shadow:inset 0 0 0 1px var(--line);padding:14px;display:flex;flex-direction:column;gap:10px}
-.dz.drop{box-shadow:inset 0 0 0 1px var(--ink)}
-.dz-hint{color:var(--dim);font-size:12.5px}
-.linkbtn{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;color:var(--ink)}
-.thumbs{display:flex;gap:6px;flex-wrap:wrap}
-.thumb{width:74px;display:flex;flex-direction:column;gap:3px}
-.thumb .im{width:74px;aspect-ratio:2/3;background:var(--plate);overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb .ctl{display:flex;justify-content:space-between;align-items:center}
-.thumb .ctl button{background:none;border:0;padding:0 3px;color:var(--dim);font-size:12px}
-.thumb .ctl button:hover{color:var(--ink)}
-.thumb .ctl button:disabled{opacity:.3}
-.thumb .lbl{font-family:var(--font-mono);font-size:9.5px;color:var(--dim)}
-.dlg-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.dlg-foot .spacer{flex:1}
-.status{font-size:12px;color:var(--dim)}
-.err{color:var(--danger);font-size:12.5px}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:40;background:rgba(4,4,4,.97);display:flex;flex-direction:column;color:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(12px,env(safe-area-inset-left,0px))}
@@ -325,7 +258,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .fx:hover{filter:none!important;opacity:1!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-
+</head>
+<body>
 <canvas id="fog" aria-hidden="true"></canvas>
 
 <div class="shell">
@@ -335,7 +269,6 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     </a>
     <div class="r">
       <nav class="r" aria-label="섹션"><a href="#works" data-v="works">Works</a><a href="#info" data-v="info">Info</a></nav>
-      <div class="claude-tags"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
     </div>
   </header>
 
@@ -361,7 +294,6 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
         <h2 class="page-title" id="worksTitle">Works</h2>
         <span class="count" id="worksCount"></span>
         <span class="spacer"></span>
-        <button class="btn" id="addWork" type="button" hidden>작품 추가</button>
       </div>
       <div class="tabs" id="tabs" role="tablist" aria-label="프로젝트" hidden></div>
       <div id="workList"><p class="notice">불러오는 중…</p></div>
@@ -385,14 +317,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
         <aside class="call" aria-label="연락처">
           <div class="call-head"><span>CONTACT</span><span id="tagNo"></span></div>
           <dl id="contactList"></dl>
-          <div class="call-foot"><button class="edit-link" id="editProfile" type="button" hidden>프로필 편집</button></div>
         </aside>
       </div>
       <div class="cv-sec" id="cvSec">
         <div class="cv-head">
           <h3 class="cv-sec-title" id="cvTitle">CV</h3>
           <span class="spacer"></span>
-          <button class="btn ghost" id="addCareer" type="button" hidden>이력 추가</button>
         </div>
         <div id="cvList"></div>
       </div>
@@ -405,115 +335,27 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   </footer>
 </div>
 
-<!-- work dialog -->
-<dialog id="dlg">
-  <form class="dlg" id="form">
-    <h3 id="dlgTitle">작품 추가</h3>
-    <div class="fields">
-      <div class="field"><label for="fSource">프로젝트</label><input id="fSource" list="dlSource" required placeholder="Graduation Collection"></div>
-      <div class="field"><label for="fCat">구분</label><input id="fCat" list="dlCat" placeholder="Look 1"></div>
-      <div class="field"><label for="fName">작품명</label><input id="fName" required placeholder="Deconstructed Uniform"></div>
-      <div class="field"><label for="fColor">소재 · 컬러</label><input id="fColor" placeholder="Wool gabardine, Black"></div>
-      <div class="field wide"><label for="fDesc">설명</label><textarea id="fDesc" placeholder="컨셉, 디자인 포인트, 사용한 소재와 공정, 맡은 역할 등을 적어 주세요."></textarea></div>
-      <div class="field wide"><label for="fFabric">사용 원단</label><textarea id="fFabric" rows="3" placeholder="한 줄에 하나씩 · 예) 자켓 — 코튼 캔버스 / 바지 — 립스탑 나일론 / 스카프 — 메쉬"></textarea></div>
-    </div>
-    <datalist id="dlSource"></datalist>
-    <datalist id="dlCat"></datalist>
-    <div class="dz" id="dz">
-      <div class="dz-hint">이미지를 끌어다 놓거나 붙여넣기 · <button type="button" class="linkbtn" id="pick">파일 선택</button> · 첫 번째 사진이 표지가 돼요</div>
-      <div class="thumbs" id="thumbs"></div>
-    </div>
-    <div class="dlg-foot">
-      <button class="btn" id="save" type="submit">저장</button>
-      <button class="btn ghost" id="cancel" type="button">취소</button>
-      <span class="spacer"></span>
-      <span class="status" id="dlgStatus"></span>
-      <button class="btn danger" id="del" type="button" hidden>작품 삭제</button>
-    </div>
-    <div class="err" id="dlgErr" hidden></div>
-  </form>
-</dialog>
-
-<!-- profile dialog -->
-<dialog id="pdlg">
-  <form class="dlg" id="pform">
-    <h3>프로필 편집</h3>
-    <div class="fields">
-      <div class="field"><label for="gNameKo">이름</label><input id="gNameKo" placeholder="김지혁"></div>
-      <div class="field"><label for="gNameEn">영문 이름</label><input id="gNameEn" placeholder="Kim Ji Hyeok"></div>
-      <div class="field"><label for="gRole">직무</label><input id="gRole" placeholder="Fashion Designer"></div>
-      <div class="field"><label for="gSchool">학교 · 소속</label><input id="gSchool" placeholder="동의대학교 패션디자인학과"></div>
-      <div class="field wide"><label for="gStatement">소개</label><textarea id="gStatement" placeholder="어떤 옷을 만드는 디자이너인지 두세 문장으로 적어 주세요."></textarea></div>
-      <div class="field"><label for="gEmail">이메일</label><input id="gEmail" type="email" placeholder="name@example.com"></div>
-      <div class="field"><label for="gPhone">전화</label><input id="gPhone" placeholder="010-0000-0000"></div>
-      <div class="field"><label for="gInsta">인스타그램</label><input id="gInsta" placeholder="@handle"></div>
-      <div class="field"><label for="gBase">지역</label><input id="gBase" placeholder="Busan, KR"></div>
-    </div>
-    <div class="dlg-foot">
-      <button class="btn" id="psave" type="submit">저장</button>
-      <button class="btn ghost" id="pcancel" type="button">취소</button>
-      <span class="spacer"></span><span class="err" id="pErr" hidden></span>
-    </div>
-  </form>
-</dialog>
-
-<!-- career dialog -->
-<dialog id="cdlg">
-  <form class="dlg" id="cform">
-    <h3 id="cTitle">이력 추가</h3>
-    <div class="fields">
-      <div class="field"><label for="hGroup">분류</label><select id="hGroup"></select></div>
-      <div class="field"><label for="hPeriod">기간 · 날짜</label><input id="hPeriod" placeholder="2024.11"></div>
-      <div class="field wide"><label for="hTitle">내용</label><input id="hTitle" required placeholder="제25회 대한민국 전통의상 공모대전 일러스트 부문 수상"></div>
-      <div class="field"><label for="hOrg">기관 · 회사</label><input id="hOrg"></div>
-      <div class="field"><label for="hNote">메모</label><input id="hNote" placeholder="세부 내용"></div>
-      <div class="field wide"><label for="hCert">상장 · 증빙 이미지</label><input id="hCert" type="file" accept="image/*"><div class="cert-state"><span id="hCertState"></span><button class="edit-link" id="hCertRm" type="button" hidden>삭제</button></div></div>
-    </div>
-    <div class="dlg-foot">
-      <button class="btn" id="csave" type="submit">저장</button>
-      <button class="btn ghost" id="ccancel" type="button">취소</button>
-      <span class="spacer"></span>
-      <button class="btn danger" id="cdel" type="button" hidden>삭제</button>
-    </div>
-    <div class="err" id="cErr" hidden></div>
-  </form>
-</dialog>
-
-<input type="file" id="file" accept="image/*" multiple hidden>
-
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
   <div class="lb-top"><span id="lbName"></span><span class="c" id="lbColor"></span><span class="i" id="lbIdx"></span><button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button></div>
   <div class="lb-stage"><button class="lb-nav" id="lbPrev" type="button" aria-label="이전">‹</button><div class="lb-view" id="lbView"><img id="lbImg" alt="" draggable="false"></div><button class="lb-nav" id="lbNext" type="button" aria-label="다음">›</button></div>
 </div>
 
-<script>
-window.__DATA={"products": [{"id": "lgm3po6n3xf2o7rkkh3w", "data": {"category": "Styling", "clo": [{"id": "cde14362ee15c02842c10e70275761c9", "part": "pattern"}, {"id": "812ea883951421b2a406e56959aecefd", "part": "pattern"}, {"id": "27a60f3ce33a6e54985f2d6afbdb1878", "part": "top"}, {"id": "8f91ecc7eeb9f2efbd36a966628e1ed8", "part": "top"}, {"id": "0e9ff591d0985e498a89498cb037fd2e", "part": "bottom"}, {"id": "f9d3a13e8162e37b19d198d0194df694", "part": "bottom"}, {"id": "43a8fa4491adebfc64a123d7a412bd3d", "part": "bottom"}, {"id": "c23267cbe0c1bda9b3d0e36ce24fbad2", "part": "cover"}, {"id": "e834529345585e273b603f71f7efeb93", "part": "bottom"}], "cloLabels": {"bottom": ["Line Cargo Pants", "라인 카고 팬츠"], "top": ["Field Cargo Jacket", "필드 카고 자켓"]}, "color": "Black", "createdAt": 1796900549437, "desc": "블랙 캡과 스카프는 극한의 환경 속 철저한 익명성을 보장한다.\n양팔을 따라 늘어진 스트랩과 찢겨나간 원단은 치열한 사투의 흔적을 보여준다.\n뒷판은 서로 다른 질감의 원단들을 구조적으로 결합해, 파괴된 군복을 연출하였다.\n실전에서 마모된 전투복의 텍스처를 올블랙의 묵직한 실루엣 안에 거칠고 파괴적인 무드로 재탄생시켰다.", "fabric": "JACKET - SHELL COTTON 100% COLORING 1 COTTON 100% COLORING 2 SUEDE COLORING 3 RAMIE 80% COTTON 20%\nPANTS -  SHELL COTTON 100% COLORING 1 COTTON 100% COLORING 2 SUEDE COLORING 3 RAMIE 80% COTTON 20%\nCAPS -  SHELL COTTON 100% COLORING 1 COTTON 100% COLORING 2 RAMIE 80% COTTON 20%\nSTRAP 1 - SHELL COTTON 100% COLORING 1 COTTON 100% COLORING 2 RAMIE 80% COTTON 20%\nSTRAP 2 - COTTON 100%\nSTRAP 3 - POLYESTER 100%", "illust": [{"id": "487bf7e645d07606c115eb27a5912394", "part": "top"}, {"id": "0cdca51dc125c43571925aa6e39b5448", "part": "top"}, {"id": "a276d952d11aba65682a2192fa64b891", "part": "bottom"}, {"id": "e640af9810c67d3184ea429a40ae039e", "part": "bottom"}, {"id": "043ffed4adb60539921539497774d2d7", "part": "set", "thumb": "987cfd0399a4dcf07479b7d523a6f537"}, {"id": "e9b837566e565f27634458eb255be1fa", "part": "set"}, {"id": "f7b1e0c7b7bbe9680bdc7d7631a03af2", "part": "cover", "thumb": "7536db1e595bcd75f5b9e3fd5e906ef8"}], "images": [{"id": "61bf3f04d5311128c971c293e72e8d41"}, {"id": "7b9561b608c8e60fdcf01e8fe3f000ce"}, {"id": "e1292ef2db5e1783c6dafa2b6a341388"}, {"id": "5700fd3d2d4ab76185911a99081a50ce"}, {"id": "4e146e0a175675b41e2d0222e79068b2"}, {"id": "2d15c9a8a6bff76ac75db3cb890397f3"}, {"id": "df93cd1134bbf41cf7184ffacacc13b8"}, {"id": "e419f3c1f869ea51b4872c52d250f78d"}, {"id": "d2f0dc67194619a72056465df0cb3671"}, {"id": "e822764e087ce08bcaeb2bcd52aa08bf"}, {"id": "269c2eeb85b6eb3547a3b854c28f78ca"}, {"id": "e7a83af57e85f95724dfb33d856a1f8c"}, {"id": "a92b75c6a0461d4ad38245a6b2d0ab5a"}, {"id": "596bbdc246c56d384eb69a54cbf944b2"}], "name": "Destroyed Tactical", "source": "Graduation Fashion Collection", "updatedAt": 1797167526454}}, {"id": "xnaas3or44p3iolatowv", "data": {"category": "Styling", "clo": [{"id": "620e3fac06bcdcecff0d13fa92cf0c3b", "part": "pattern"}, {"id": "3da61bcc6f4f5dac0a816437b8e52734", "part": "pattern"}, {"id": "fcf45beb2530b3707f67c6aa88344957", "part": "top"}, {"id": "a1d881227de6a5cd81b19fde74b19add", "part": "top"}, {"id": "5928c2f90deae6a3ea47540617ce8dca", "part": "bottom"}, {"id": "f513df873cc0715d28f2bc4502999fe2", "part": "bottom"}, {"id": "50879291b6dab00d6c176302609f7dd4", "part": "cover"}], "cloLabels": {"bottom": ["Mixed Cargo Pants", "믹스 카고 팬츠"], "top": ["Paneled Tailored Jacket", "패널드 테일러드 자켓"]}, "color": "Black / Gray", "createdAt": 1796892883747, "desc": "단정한 테일러드 자켓의 형태를 부수고 거친 올 풀림, 얽힌 스트랩과 버클을 통해 반항적인 실루엣으로 재구성했다.\n얼굴을 숨기는 메쉬 스카프와 챙이 낡은 블랙 캡은 익명성 속에서 폐쇄적인 무드를 연출한다.\n하의에 무질서하게 늘어진 스트랩과 해체된 카고 포켓은 치열한 전장에서 거칠게 찢겨나간 전투복의 흔적을 보여준다.\n극한의 사투 속에서 파괴되어 버린 특수부대원의 전술복을 올블랙과 해체주의적으로 완성했다.", "fabric": "JACKET - SHELL COTTON 100% COLORING 1 COTTON 100% COLORING 2 SUEDE COLORING 3 RAMIE 80% COTTON 20%\nPANTS -  SHELL COTTON 100% COLORING 1 COTTON 100% COLORING 2 SUEDE COLORING 3 RAMIE 80% COTTON 20%\nCAPS -  SHELL COTTON 100% COLORING 1 COTTON 100% COLORING 2 RAMIE 80% COTTON 20%\nSTRAP 1 - SHELL COTTON 100% COLORING 1 COTTON 100% COLORING 2 RAMIE 80% COTTON 20%\nSTRAP 2 - COTTON 100%\nSTRAP 3 - POLYESTER 100%", "illust": [{"id": "e9fb68b7af939f197d5d7072e600630e", "part": "top"}, {"id": "25426f1dd558e71ec52548e35ac93313", "part": "top"}, {"id": "c1b7ae32d240025605909ae7c2c7817a", "part": "bottom"}, {"id": "72c67a1cc8f5efbb53ea347cabd9c544", "part": "bottom"}, {"id": "2a5b16ca9e59fa35f32cc008fdf2252f", "part": "set", "thumb": "d664a94e33e4a952a705635010d7adf0"}, {"id": "95200aa90558d857c75c4f07ebe3872f", "part": "set"}, {"id": "87728d918a90da0ce1c5aea8f9eb8764", "part": "cover", "thumb": "c8119fdd3d8e51b9b5820f4155428af3"}], "illustText": {"bottom": "", "main": "", "top": ""}, "images": [{"id": "6acdc8b81894512410a3ba9476e8a245"}, {"id": "bcf2106d7cbc4d6b8707d98eaee7c610"}, {"id": "a8e6c442251228c678f5d89546f8ad90"}, {"id": "75a74bd3c55e2a945ca06b60f6432495"}, {"id": "6122433a660ba542fb0a74199575e888"}, {"id": "75896cc2c2b19930c1dfd87d52314054"}, {"id": "8593c4fe33e56f32274957a364bee504"}, {"id": "a12a23641bcbab162a76702c5c965566"}, {"id": "a928ac606aea40d628df33f05b10d3c6"}, {"id": "fa09372f1f2f5e2097626613b9b33135"}, {"id": "4ab649b896fee584ac3ba5ff464cff39"}, {"id": "8d8e03fdc2bf344a67669ee0c58e63a9"}, {"id": "ce667357fad36a5f373f3ffe29037732"}, {"id": "3f2f55cc73fc7b3d8ddd13b8d9feef2e"}, {"id": "a3f4661dfc7d5da67f42b9f6ef8f2ab7"}], "name": "Deconstructed Uniform", "source": "Graduation Fashion Collection", "updatedAt": 1796926056872}}], "career": [{"id": "award-grad-2026", "data": {"cert": {"id": "1b3c718f446e5bc41898e1f95696c2f3"}, "createdAt": 1796905900000, "group": "Awards", "note": "", "org": "Dong-Eui University", "period": "2026.10", "title": "Grand Prize, 2026 Graduation Exhibition — Department of Fashion Design", "updatedAt": 1796905900000}}, {"id": "award-hanbok", "data": {"cert": {"id": "d22b141a507c190343a62e0483eae5bb"}, "createdAt": 1796894000002, "group": "Awards", "note": "", "org": "Busan Textile & Fashion Industry Federation", "period": "2024.11", "title": "The 25th Korea Traditional Costume Competition — Encouragement Award, Illustration Category", "updatedAt": 1796906000000}}, {"id": "cert-gtq", "data": {"cert": {"id": "d5be132b88edcd9dfe6819c840961ec0"}, "createdAt": 1796894000003, "group": "Certifications", "note": "", "org": "Korea Productivity Center", "period": "2024.05", "title": "GTQ (Graphic Technology Qualification) Level 2", "updatedAt": 1796906500000}}, {"id": "edu-deu", "data": {"cert": null, "createdAt": 1796894000001, "group": "Education", "note": "B.A. in Fashion Design", "org": "", "period": "2021.03 – 2027.02", "title": "Dong-Eui University, Department of Fashion Design", "updatedAt": 1797156709409}}, {"id": "skill-clo", "data": {"createdAt": 1796894000004, "group": "Skills", "note": "Basic pattern editing, size checks, virtual simulation", "org": "", "period": "", "title": "CLO3D"}}, {"id": "skill-viim", "data": {"createdAt": 1796894000005, "group": "Skills", "note": "3D design work", "org": "", "period": "", "title": "Viim Studio"}}], "profile": {"base": "Busan, KR", "email": "hadduck9225@gmail.com", "instagram": "@_hadduck", "nameEn": "Kim Ji Hyeok", "nameKo": "김지혁", "phone": "010-9022-2893", "role": "Fashion Designer", "school": "Dong-Eui University, Department of Fashion Design", "statement": "유니폼을 해체합니다.\n밀리터리 · 택티컬 의복을 분해해 올 풀림, 스트랩, 마모된 텍스처를 남긴 채 무채색으로 재구성합니다.\n사투의 흔적을 품은 옷", "updatedAt": 1796906824903}};
-window.__EXT={"a12a23641bcbab162a76702c5c965566": "jpg", "e419f3c1f869ea51b4872c52d250f78d": "jpg", "487bf7e645d07606c115eb27a5912394": "jpg", "72c67a1cc8f5efbb53ea347cabd9c544": "jpg", "e1292ef2db5e1783c6dafa2b6a341388": "jpg", "a3f4661dfc7d5da67f42b9f6ef8f2ab7": "jpg", "4ab649b896fee584ac3ba5ff464cff39": "jpg", "2a5b16ca9e59fa35f32cc008fdf2252f": "jpg", "d5be132b88edcd9dfe6819c840961ec0": "jpg", "596bbdc246c56d384eb69a54cbf944b2": "jpg", "df93cd1134bbf41cf7184ffacacc13b8": "jpg", "a8e6c442251228c678f5d89546f8ad90": "jpg", "043ffed4adb60539921539497774d2d7": "jpg", "95200aa90558d857c75c4f07ebe3872f": "jpg", "43a8fa4491adebfc64a123d7a412bd3d": "png", "fcf45beb2530b3707f67c6aa88344957": "png", "a928ac606aea40d628df33f05b10d3c6": "jpg", "c23267cbe0c1bda9b3d0e36ce24fbad2": "jpg", "7536db1e595bcd75f5b9e3fd5e906ef8": "jpg", "a92b75c6a0461d4ad38245a6b2d0ab5a": "jpg", "75896cc2c2b19930c1dfd87d52314054": "jpg", "8593c4fe33e56f32274957a364bee504": "jpg", "8f91ecc7eeb9f2efbd36a966628e1ed8": "png", "6122433a660ba542fb0a74199575e888": "jpg", "620e3fac06bcdcecff0d13fa92cf0c3b": "png", "27a60f3ce33a6e54985f2d6afbdb1878": "png", "812ea883951421b2a406e56959aecefd": "png", "ce667357fad36a5f373f3ffe29037732": "jpg", "2d15c9a8a6bff76ac75db3cb890397f3": "jpg", "269c2eeb85b6eb3547a3b854c28f78ca": "jpg", "f9d3a13e8162e37b19d198d0194df694": "png", "c1b7ae32d240025605909ae7c2c7817a": "jpg", "0e9ff591d0985e498a89498cb037fd2e": "png", "f513df873cc0715d28f2bc4502999fe2": "png", "e9b837566e565f27634458eb255be1fa": "jpg", "d22b141a507c190343a62e0483eae5bb": "jpg", "a276d952d11aba65682a2192fa64b891": "jpg", "3f2f55cc73fc7b3d8ddd13b8d9feef2e": "jpg", "0cdca51dc125c43571925aa6e39b5448": "jpg", "5928c2f90deae6a3ea47540617ce8dca": "png", "6acdc8b81894512410a3ba9476e8a245": "jpg", "50879291b6dab00d6c176302609f7dd4": "jpg", "1b3c718f446e5bc41898e1f95696c2f3": "jpg", "f7b1e0c7b7bbe9680bdc7d7631a03af2": "jpg", "d2f0dc67194619a72056465df0cb3671": "jpg", "987cfd0399a4dcf07479b7d523a6f537": "jpg", "e834529345585e273b603f71f7efeb93": "jpg", "cde14362ee15c02842c10e70275761c9": "png", "4e146e0a175675b41e2d0222e79068b2": "jpg", "d664a94e33e4a952a705635010d7adf0": "jpg", "e7a83af57e85f95724dfb33d856a1f8c": "jpg", "e9fb68b7af939f197d5d7072e600630e": "jpg", "c8119fdd3d8e51b9b5820f4155428af3": "jpg", "3da61bcc6f4f5dac0a816437b8e52734": "png", "61bf3f04d5311128c971c293e72e8d41": "jpg", "7b9561b608c8e60fdcf01e8fe3f000ce": "jpg", "e640af9810c67d3184ea429a40ae039e": "jpg", "e822764e087ce08bcaeb2bcd52aa08bf": "jpg", "a1d881227de6a5cd81b19fde74b19add": "png", "5700fd3d2d4ab76185911a99081a50ce": "jpg", "fa09372f1f2f5e2097626613b9b33135": "jpg", "87728d918a90da0ce1c5aea8f9eb8764": "jpg", "8d8e03fdc2bf344a67669ee0c58e63a9": "jpg", "75a74bd3c55e2a945ca06b60f6432495": "jpg", "25426f1dd558e71ec52548e35ac93313": "jpg", "bcf2106d7cbc4d6b8707d98eaee7c610": "jpg"};
-(function(){var D=window.__DATA;
-function snapOf(arr){return{docs:arr.map(function(x){return{id:x.id,exists:true,data:function(){return x.data}}})}}
-function col(name){return{onSnapshot:function(f){setTimeout(function(){f(snapOf(D[name]||[]))},0);return function(){}},doc:function(){return{}}}}
-var db={collection:function(n){return col(n)},doc:function(p){return{onSnapshot:function(f){setTimeout(function(){f({exists:true,data:function(){return D.profile}})},0);return function(){}}}}};
-window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
-</script>
+<script src="data.js"></script>
 <script>
 (() => {
   const GROUPS = ["Experience", "Education", "Awards", "Exhibitions & Projects", "Certifications", "Skills", "Languages", "Other"];
   const GROUP_EN = { "경력": "Experience", "학력": "Education", "수상": "Awards", "전시 · 프로젝트": "Exhibitions & Projects", "자격": "Certifications", "스킬": "Skills", "어학": "Languages", "기타": "Other" };
   const grp = (g) => GROUP_EN[g] || g || "Other";
-  const CAT_PRESETS = ["Look 1", "Look 2", "Look 3", "Styling", "Sketch", "Illustration", "Pattern", "CLO3D"];
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
   const pad = (n) => String(n).padStart(2, "0");
 
-  let db = null, assets = null, works = null, careerCol = null, profileRef = null;
   let items = [], career = [], profile = {};
-  let loaded = false, failed = false, noDb = false;
+  let failed = false;
   let tab = store.get("pf.tab") || "__all";
-  const pending = new Map(), queues = new Map();
 
-  const imgUrl = (im) => "images/" + im.id + "." + ((window.__EXT || {})[im.id] || "jpg");
-  const editable = () => !!(db && assets);
+  const imgUrl = (im) => im.src;
   const projects = () => { const s = []; for (const p of items) if (p.source && !s.includes(p.source)) s.push(p.source); return s; };
   const initials = (s) => (String(s || "").match(/[A-Za-z]+/g) || []).map(w => w[0].toUpperCase()).join("").slice(0, 3) || "PR";
   const yearOf = (s) => { const m = String(s || "").match(/(19|20)\d\d/); return m ? +m[0] : null; };
@@ -651,8 +493,7 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
     const p = profile || {};
     $("pNameKo").textContent = [p.nameEn || p.nameKo, p.school].filter(Boolean).join("  /  ");
     const st = $("pStatement");
-    if (p.statement) { st.textContent = p.statement; st.classList.remove("placeholder"); st.hidden = false; }
-    else if (editable()) { st.textContent = "소개 문장이 비어 있어요. 오른쪽 라벨의 '프로필 편집'에서 적어 주세요."; st.classList.add("placeholder"); st.hidden = false; }
+    if (p.statement) { st.textContent = p.statement; st.hidden = false; }
     else st.hidden = true;
     $("tagNo").textContent = p.base || "";
     const dl = $("contactList"); dl.replaceChildren();
@@ -675,8 +516,7 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
       }
       dl.append(dd);
     }
-    if (!any) { dl.append(el("dt", null, "—")); dl.append(el("dd", null, editable() ? "연락처를 추가해 주세요" : "")); }
-    $("editProfile").hidden = !editable();
+    if (!any) { dl.append(el("dt", null, "—")); dl.append(el("dd", null, "")); }
   }
   function selectText(node) { try { const r = document.createRange(); r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch {} }
 
@@ -697,15 +537,11 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
     for (const s of ps) mk(s, s, items.filter(p => p.source === s).length);
   }
   const indexOf = (p) => items.findIndex(x => x.id === p.id) + 1;
-  function callNumber(p) {
-    const y = p.createdAt ? new Date(p.createdAt).getFullYear() : nowYear;
-    return initials(p.source) + "\n" + pad(indexOf(p)) + "." + initials(p.name) + "\n" + y;
-  }
   function coverCard(p) {
     const a = el("a", "card"); a.href = "#work-" + p.id;
     const fig = el("figure", "cover poster");
     const imgs = p.images || [];
-    const y = p.createdAt ? new Date(p.createdAt).getFullYear() : nowYear;
+    const y = p.year || nowYear;
     const spine = el("figcaption", "spine");
     const top = el("span", "sp-top", p.name || "Untitled");
     const mid = el("span", "sp-mid"); mid.append(el("span", null, p.source || ""), el("span", null, p.color || ""));
@@ -739,13 +575,13 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
   }
   function extraBox(p, key, label) {
     const all = Array.isArray(p[key]) ? p[key] : [], cover = all.find(im => im.part === "cover"), list = all.filter(im => im.part !== "cover");
-    if (!list.length && !cover && !editable()) return null;
-    const box = el("div", "xbox" + (list.length || cover ? "" : " xnone"));
+    if (!list.length && !cover) return null;
+    const box = el("div", "xbox");
     const link = el("a", "xlink"); link.href = "#x-" + key + "-" + p.id; link.setAttribute("aria-label", (p.name || "") + " " + label);
     const th = el("span", "xthumb");
     if (cover || (key !== "illust" && list.length)) {
-      const img = el("img"); img.alt = ""; img.loading = "lazy"; img.decoding = "async"; const tim = cover || list.find(im => im.part === "set") || list[0]; img.src = imgUrl(tim.thumb ? { id: tim.thumb } : tim); th.append(img);
-    } else if (!list.length) th.append(el("span", null, "+"));
+      const img = el("img"); img.alt = ""; img.loading = "lazy"; img.decoding = "async"; const tim = cover || list.find(im => im.part === "set") || list[0]; img.src = imgUrl(tim); th.append(img);
+    }
     link.append(th);
     const cap = el("div", "xcap"); cap.append(el("span", "xlabel", label));
     const right = el("span", "xright");
@@ -754,16 +590,12 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
   }
   function renderWorks() {
     renderTabs();
-    $("addWork").hidden = !editable();
     const list = $("workList"); list.replaceChildren();
-    if (failed) { list.append(el("p", "notice", "저장된 내용을 불러오지 못했어요. 잠시 후 페이지를 다시 열어 주세요.")); return; }
-    if (noDb) { list.append(el("p", "notice", "이 화면에서는 내용을 불러올 수 없어요. claude.ai에 로그인한 상태로 열어 주세요.")); return; }
-    if (!loaded) { list.append(el("p", "notice", "불러오는 중…")); return; }
+    if (failed) { list.append(el("p", "notice", "내용을 불러오지 못했어요. (data.js 확인 필요)")); return; }
     $("worksCount").textContent = items.length ? "(" + pad(items.length) + ")" : "";
     if (!items.length) {
       const box = el("div", "empty");
-      box.append(el("p", null, editable() ? "아직 올린 작품이 없어요. 졸업작품부터 프로젝트 이름, 작품명, 설명, 사진을 넣어 보세요." : "아직 올린 작품이 없어요."));
-      if (editable()) { const b = el("button", "btn", "작품 추가"); b.type = "button"; b.style.alignSelf = "flex-start"; b.onclick = () => openWork(null); box.append(b); }
+      box.append(el("p", null, "아직 올린 작품이 없어요."));
       list.append(box); return;
     }
     const grid = el("div", "covers");
@@ -773,7 +605,6 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
 
   function renderDetail(id, key) {
     const box = $("workDetail"); box.replaceChildren();
-    if (!loaded) { box.append(el("p", "notice", "불러오는 중…")); return; }
     const p = items.find(x => x.id === id);
     if (!p) { box.append(el("p", "notice", "이 작품을 찾을 수 없어요. 목록에서 다시 골라 주세요.")); return; }
     if (key) return renderExtra(box, p, key);
@@ -785,7 +616,6 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
     if (p.color) t.append(el("div", "d-sub", p.color));
     if (p.desc) { const dd = el("p", "d-desc", p.desc); t.append(dd); matchDesc(dd); }
     if (p.fabric) t.append(fabricBlock(p.fabric));
-    if (editable()) { const e = el("button", "edit-link", "edit"); e.type = "button"; e.style.alignSelf = "flex-start"; e.style.marginTop = "6px"; e.onclick = () => openWork(p); t.append(e); }
     wrap.append(t);
     const col = el("div", "d-imgs");
     (p.images || []).forEach((im, i) => {
@@ -795,13 +625,6 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
       b.onclick = () => openLb(p.id, i);
       col.append(b);
     });
-    const up = pending.get(p.id) || 0;
-    if (up) col.append(el("div", "uploading", up + " uploading…"));
-    if (editable()) {
-      const add = el("button", "d-add", "+ 사진 추가 (여기로 끌어다 놓아도 돼요)"); add.type = "button"; add.onclick = () => pickFor(p.id);
-      col.append(add);
-      wireDrop(wrap, (files) => appendImages(p.id, files), add);
-    }
     if (!col.childElementCount) col.append(el("p", "notice", "아직 사진이 없어요."));
     wrap.append(col);
     box.append(wrap);
@@ -815,10 +638,6 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
   }
 
   const XLABEL = { illust: "Illustration", clo: "Pattern (CLO 3D)" };
-  let xArm = null;
-  function saveExtra(pid, key, fn) {
-    return enqueue(pid, async () => { const cur = items.find(x => x.id === pid); const list = fn(Array.isArray(cur && cur[key]) ? cur[key].slice() : []); await works.doc(pid).update({ [key]: list, updatedAt: Date.now() }); });
-  }
   function renderExtra(box, p, key) {
     const label = XLABEL[key], list = (Array.isArray(p[key]) ? p[key] : []).filter(im => im.part !== "cover");
     const wrap = el("div", "detail");
@@ -826,18 +645,15 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
     const meta = el("div", "d-meta"); const back = el("a", null, "\u2190 " + (p.name || "Untitled")); back.href = "#work-" + p.id; meta.append(back); t.append(meta);
     t.append(el("h2", "d-name", label));
     t.append(el("div", "d-sub", p.name || ""));
-    const canEdit = editable();
     wrap.append(t);
     const col = el("div", "d-imgs");
-    const err = el("p", "notice"); err.hidden = true;
-    const fail = (e) => { err.textContent = errText(e); err.hidden = false; };
     const partOf = (im) => ["bottom", "set", "pattern", "cover"].includes(im.part) ? im.part : "top";
     const PARTS = (key === "clo" ? [] : [["set", "Set", "세트"]]).concat([["top", "Top", "상의"], ["bottom", "Bottom", "하의"]], key === "clo" ? [["pattern", "Pattern", "패턴"]] : []);
     const LBL = (p[key + "Labels"] && typeof p[key + "Labels"] === "object") ? p[key + "Labels"] : {};
     for (const [part, en0, ko0] of PARTS) {
       const ov = Array.isArray(LBL[part]) ? LBL[part] : null, en = ov ? String(ov[0] || en0) : en0, ko = ov ? String(ov[1] || "") : ko0;
       const sub = list.filter(im => partOf(im) === part);
-      if (!sub.length && !canEdit) continue;
+      if (!sub.length) continue;
       const sec = el("section", "x-sec");
       const hd = el("div", "x-sec-h"); hd.append(el("b", null, en), el("span", null, ko));
       sec.append(hd);
@@ -848,41 +664,11 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
         b.append(img, el("span", "no", pad(i + 1)));
         b.onclick = () => { openLbList(sub, (p.name || "") + " \u2014 " + label + " " + en); lb.i = i; drawLb(); };
         fig.append(b);
-        if (canEdit) {
-          const ctl = el("div", "x-ctl");
-          const mk = (txt, dis, fn) => { const c = el("button", null, txt); c.type = "button"; c.disabled = dis; c.onclick = fn; ctl.append(c); return c; };
-          const swapWith = (other) => saveExtra(p.id, key, l => { const x = l.findIndex(z => z.id === im.id), y = l.findIndex(z => z.id === other.id); if (x < 0 || y < 0) return l; [l[x], l[y]] = [l[y], l[x]]; return l; }).catch(fail);
-          mk("\u2190 앞으로", i === 0, () => swapWith(sub[i - 1]));
-          mk("뒤로 \u2192", i === sub.length - 1, () => swapWith(sub[i + 1]));
-          if (part === "top" || part === "bottom") mk(part === "top" ? "하의로 옮기기" : "상의로 옮기기", false, () => saveExtra(p.id, key, l => l.map(z => z.id === im.id ? { ...z, part: part === "top" ? "bottom" : "top" } : z)).catch(fail));
-          const armed = xArm === key + ":" + im.id;
-          const del = mk(armed ? "정말 삭제?" : "삭제", false, () => {
-            if (xArm !== key + ":" + im.id) { xArm = key + ":" + im.id; renderAll(); return; }
-            xArm = null;
-            saveExtra(p.id, key, l => l.filter(x => x.id !== im.id)).then(() => { try { assets.delete(im.id); } catch {} }).catch(fail);
-          });
-          if (armed) del.classList.add("armed");
-          fig.append(ctl);
-        }
         sec.append(fig);
       });
-      if (canEdit) {
-        const idle = "+ " + ko + " 사진 추가 (끌어다 놓아도 돼요)";
-        const add = el("button", "d-add", idle); add.type = "button";
-        const upload = async (files) => {
-          files = imageFiles(files); if (!files.length) return;
-          add.textContent = files.length + "장 올리는 중…"; add.disabled = true;
-          try { const added = []; for (const f of files) added.push({ ...(await uploadOne(f)), part }); await saveExtra(p.id, key, l => l.concat(added)); }
-          catch (e) { fail(e); add.disabled = false; add.textContent = idle; }
-        };
-        add.onclick = () => { const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*"; inp.multiple = true; inp.onchange = () => upload(inp.files); inp.click(); };
-        sec.append(add);
-        wireDrop(add, upload, add);
-      }
       col.append(sec);
     }
-    col.append(err);
-    if (!list.length && !canEdit) col.append(el("p", "notice", "아직 이미지가 없어요."));
+    if (!list.length) col.append(el("p", "notice", "아직 이미지가 없어요."));
     wrap.append(col);
     box.append(wrap);
     const other = key === "illust" ? "clo" : "illust", nav = el("div", "d-nav");
@@ -893,18 +679,17 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
 
   // ---------- career ----------
   function renderCareer() {
-    $("addCareer").hidden = !editable();
     const list = $("cvList"); list.replaceChildren();
-    if (!loaded || failed || noDb) return;
+    if (failed) return;
     if (!career.length) {
       const box = el("div", "empty");
-      box.append(el("p", null, editable() ? "학력, 수상, 자격, 스킬을 '이력 추가'로 넣어 주세요." : "아직 정리된 이력이 없어요."));
+      box.append(el("p", null, "아직 정리된 이력이 없어요."));
       list.append(box); return;
     }
     const groups = GROUPS.concat([...new Set(career.map(c => grp(c.group)))].filter(g => !GROUPS.includes(g)));
     for (const g of groups) {
       const rows = career.filter(c => grp(c.group) === g)
-        .sort((a, b) => String(b.period || "").localeCompare(String(a.period || "")) || (a.createdAt || 0) - (b.createdAt || 0));
+        .sort((a, b) => String(b.period || "").localeCompare(String(a.period || "")));
       if (!rows.length) continue;
       const box = el("div", "cv-group");
       box.append(el("h3", null, g));
@@ -917,10 +702,9 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
         if (c.org) line.append(el("span", "cv-org", c.org));
         m.append(line);
         if (c.note) m.append(el("div", "cv-note", c.note));
-        if (c.cert && c.cert.id) { const v = el("button", "cv-link", "View certificate ↗"); v.type = "button"; v.onclick = () => openLbList([c.cert], c.title || "Certificate"); m.append(v); }
+        if (c.cert && c.cert.src) { const v = el("button", "cv-link", "View certificate ↗"); v.type = "button"; v.onclick = () => openLbList([c.cert], c.title || "Certificate"); m.append(v); }
         r.append(m);
-        if (editable()) { const e = el("button", "edit-link", "edit"); e.type = "button"; e.onclick = () => openCareer(c); r.append(e); }
-        else r.append(el("span"));
+        r.append(el("span"));
         rs.append(r);
       }
       box.append(rs); list.append(box);
@@ -928,198 +712,6 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
   }
 
   function renderAll() { renderFrame(); renderInfo(); renderWorks(); renderCareer(); showView(); }
-
-  // ---------- drag & drop ----------
-  const imageFiles = (list) => Array.from(list || []).filter(f => f && f.type && f.type.startsWith("image/"));
-  const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files");
-  function wireDrop(node, onFiles, hlNode) {
-    let depth = 0; const hl = hlNode || node;
-    node.addEventListener("dragenter", (e) => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); depth++; hl.classList.add("drop"); });
-    node.addEventListener("dragover", (e) => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); });
-    node.addEventListener("dragleave", (e) => { e.stopPropagation(); if (--depth <= 0) { depth = 0; hl.classList.remove("drop"); } });
-    node.addEventListener("drop", (e) => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); depth = 0; hl.classList.remove("drop"); const f = imageFiles(e.dataTransfer.files); if (f.length) onFiles(f); });
-  }
-  document.addEventListener("dragover", (e) => { if (hasFiles(e) && editable()) e.preventDefault(); });
-  document.addEventListener("drop", (e) => {
-    if (!hasFiles(e) || !editable()) return;
-    e.preventDefault();
-    const f = imageFiles(e.dataTransfer.files); if (!f.length) return;
-    if ($("dlg").open) addDraftFiles(f); else if (!$("pdlg").open && !$("cdlg").open) { openWork(null); addDraftFiles(f); }
-  });
-
-  // ---------- upload ----------
-  async function prep(file) {
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
-    try {
-      const bmp = await createImageBitmap(file);
-      const max = 2400, s = Math.min(1, max / Math.max(bmp.width, bmp.height));
-      if (s === 1 && file.size < 1.5e6) { bmp.close && bmp.close(); return file; }
-      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
-      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height); bmp.close && bmp.close();
-      const out = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
-      return out && out.size < file.size ? out : file;
-    } catch { return file; }
-  }
-  async function uploadOne(file) { const r = await assets.upload(await prep(file)); return { id: r.id }; }
-  const errText = (e) => {
-    const c = e && e.code;
-    if (c === "unsupported_type") return "이 형식의 이미지는 올릴 수 없어요. JPG, PNG, WebP로 저장해서 다시 넣어 주세요.";
-    if (c === "quota_exceeded" || c === "too_large") return "저장 공간이 부족하거나 파일이 너무 커요. 더 작은 이미지로 넣어 주세요.";
-    if (c === "not_granted") return "이 화면에서는 저장할 권한이 없어요.";
-    return "저장하지 못했어요. 잠시 후 다시 시도해 주세요." + (c ? " (" + c + ")" : "");
-  };
-  function enqueue(id, fn) { const prev = queues.get(id) || Promise.resolve(); const next = prev.then(fn, fn); queues.set(id, next.catch(() => {})); return next; }
-
-  let pickTarget = null;
-  function pickFor(id) { pickTarget = id; $("file").value = ""; $("file").click(); }
-  $("file").addEventListener("change", (e) => {
-    const f = imageFiles(e.target.files); if (!f.length) return;
-    if (pickTarget === "__draft") addDraftFiles(f); else if (pickTarget) appendImages(pickTarget, f);
-  });
-  function appendImages(id, files) {
-    pending.set(id, (pending.get(id) || 0) + files.length); showView();
-    enqueue(id, async () => {
-      const added = [];
-      try { for (const f of files) added.push(await uploadOne(f)); }
-      catch (e) { alertInline(errText(e)); }
-      finally { pending.set(id, Math.max(0, (pending.get(id) || 0) - files.length)); }
-      if (added.length) {
-        const cur = items.find(p => p.id === id);
-        try { await works.doc(id).update({ images: (cur && cur.images ? cur.images : []).concat(added), updatedAt: Date.now() }); }
-        catch (e) { alertInline(errText(e)); }
-      }
-      showView();
-    });
-  }
-  function alertInline(msg) { const r = route(); if (r.v === "work") { $("workDetail").prepend(el("p", "err", msg)); } else $("worksCount").textContent = msg; }
-
-  // ---------- work dialog ----------
-  let draft = null, delArm = false;
-  function openWork(p) {
-    draft = p
-      ? { id: p.id, original: (p.images || []).map(i => i.id), images: (p.images || []).map(i => ({ id: i.id, url: imgUrl(i) })) }
-      : { id: null, original: [], images: [] };
-    $("dlgTitle").textContent = p ? "작품 편집" : "작품 추가";
-    $("fSource").value = p ? p.source || "" : (tab !== "__all" ? tab : (projects()[0] || ""));
-    $("fName").value = p ? p.name || "" : "";
-    $("fColor").value = p ? p.color || "" : "";
-    $("fCat").value = p ? p.category || "" : "";
-    $("fDesc").value = p ? p.desc || "" : "";
-    $("fFabric").value = p ? p.fabric || "" : "";
-    const dls = $("dlSource"); dls.replaceChildren(); projects().forEach(s => { const o = el("option"); o.value = s; dls.append(o); });
-    const dlc = $("dlCat"); dlc.replaceChildren();
-    [...new Set(items.map(x => x.category).filter(Boolean).concat(CAT_PRESETS))].forEach(c => { const o = el("option"); o.value = c; dlc.append(o); });
-    $("del").hidden = !p; $("del").textContent = "작품 삭제"; delArm = false;
-    $("dlgErr").hidden = true; $("dlgStatus").textContent = ""; $("save").disabled = false;
-    renderThumbs();
-    if (!$("dlg").open) $("dlg").showModal();
-    setTimeout(() => (p || $("fSource").value ? $("fName") : $("fSource")).focus(), 0);
-  }
-  function addDraftFiles(files) { if (!draft) return; for (const f of files) draft.images.push({ file: f, url: URL.createObjectURL(f) }); renderThumbs(); }
-  function renderThumbs() {
-    const t = $("thumbs"); t.replaceChildren();
-    draft.images.forEach((im, i) => {
-      const w = el("div", "thumb");
-      const box = el("div", "im"); const img = el("img"); img.alt = ""; img.src = im.url; box.append(img); w.append(box);
-      const ctl = el("div", "ctl");
-      const left = el("button", null, "←"); left.type = "button"; left.setAttribute("aria-label", "앞으로 이동"); left.disabled = i === 0;
-      left.onclick = () => { const a = draft.images; [a[i - 1], a[i]] = [a[i], a[i - 1]]; renderThumbs(); };
-      const rm = el("button", null, "×"); rm.type = "button"; rm.setAttribute("aria-label", "사진 빼기");
-      rm.onclick = () => { const [x] = draft.images.splice(i, 1); if (x.file) URL.revokeObjectURL(x.url); renderThumbs(); };
-      ctl.append(left, el("span", "lbl", i === 0 ? "표지" : pad(i + 1)), rm); w.append(ctl); t.append(w);
-    });
-  }
-  function closeWork() { if (draft) draft.images.forEach(x => x.file && URL.revokeObjectURL(x.url)); draft = null; $("dlg").close(); }
-  wireDrop($("dz"), addDraftFiles);
-  $("pick").onclick = () => pickFor("__draft");
-  $("cancel").onclick = closeWork;
-  $("dlg").addEventListener("cancel", (e) => { e.preventDefault(); closeWork(); });
-  document.addEventListener("paste", (e) => {
-    if (!$("dlg").open || !e.clipboardData) return;
-    const f = imageFiles(Array.from(e.clipboardData.items || []).filter(i => i.kind === "file").map(i => i.getAsFile()));
-    if (f.length) { e.preventDefault(); addDraftFiles(f); }
-  });
-  $("del").onclick = async () => {
-    if (!draft || !draft.id) return;
-    if (!delArm) { delArm = true; $("del").textContent = "한 번 더 누르면 삭제"; return; }
-    $("del").disabled = true;
-    try {
-      await works.doc(draft.id).delete(); for (const id of draft.original) { try { await assets.delete(id); } catch {} }
-      closeWork(); if (route().v === "work") location.hash = "works";
-    }
-    catch (e) { $("dlgErr").textContent = errText(e); $("dlgErr").hidden = false; }
-    finally { $("del").disabled = false; }
-  };
-  $("form").addEventListener("submit", async (e) => {
-    e.preventDefault(); if (!draft) return;
-    const source = $("fSource").value.trim(), name = $("fName").value.trim();
-    if (!source || !name) return;
-    const d = draft; $("save").disabled = true; $("dlgErr").hidden = true;
-    try {
-      const news = d.images.filter(x => x.file); let n = 0; const final = [];
-      for (const im of d.images) {
-        if (im.file) { n++; $("dlgStatus").textContent = "사진 올리는 중 " + n + "/" + news.length; final.push(await uploadOne(im.file)); }
-        else final.push({ id: im.id });
-      }
-      $("dlgStatus").textContent = "저장 중…";
-      const data = { source, name, color: $("fColor").value.trim(), category: $("fCat").value.trim(), desc: $("fDesc").value.trim(), fabric: $("fFabric").value.trim(), images: final, updatedAt: Date.now() };
-      if (d.id) await works.doc(d.id).update(data); else await works.doc().set({ ...data, createdAt: Date.now() });
-      const kept = new Set(final.map(x => x.id));
-      for (const id of d.original) if (!kept.has(id)) { try { await assets.delete(id); } catch {} }
-      closeWork();
-    } catch (err) { $("dlgErr").textContent = errText(err); $("dlgErr").hidden = false; $("dlgStatus").textContent = ""; $("save").disabled = false; }
-  });
-  $("addWork").onclick = () => openWork(null);
-
-  // ---------- profile dialog ----------
-  const PF = [["gNameKo","nameKo"],["gNameEn","nameEn"],["gRole","role"],["gSchool","school"],["gStatement","statement"],["gEmail","email"],["gPhone","phone"],["gInsta","instagram"],["gBase","base"]];
-  $("editProfile").onclick = () => { PF.forEach(([i, k]) => ($(i).value = profile[k] || "")); $("pErr").hidden = true; $("psave").disabled = false; $("pdlg").showModal(); };
-  $("pcancel").onclick = () => $("pdlg").close();
-  $("pform").addEventListener("submit", async (e) => {
-    e.preventDefault(); $("psave").disabled = true;
-    const data = {}; PF.forEach(([i, k]) => (data[k] = $(i).value.trim())); data.updatedAt = Date.now();
-    try { await profileRef.set(data); $("pdlg").close(); }
-    catch (err) { $("pErr").textContent = errText(err); $("pErr").hidden = false; $("psave").disabled = false; }
-  });
-
-  // ---------- career dialog ----------
-  let cEdit = null, cArm = false;
-  GROUPS.forEach(g => { const o = el("option", null, g); o.value = g; $("hGroup").append(o); });
-  function openCareer(c) {
-    cEdit = c;
-    $("cTitle").textContent = c ? "이력 편집" : "이력 추가";
-    $("hGroup").value = c && GROUPS.includes(grp(c.group)) ? grp(c.group) : (c ? "Other" : "Awards");
-    $("hPeriod").value = c ? c.period || "" : "";
-    $("hTitle").value = c ? c.title || "" : "";
-    $("hOrg").value = c ? c.org || "" : "";
-    $("hNote").value = c ? c.note || "" : "";
-    cCert = c && c.cert && c.cert.id ? c.cert : null; $("hCert").value = ""; certState();
-    $("cdel").hidden = !c; $("cdel").textContent = "삭제"; cArm = false;
-    $("cErr").hidden = true; $("csave").disabled = false;
-    $("cdlg").showModal(); setTimeout(() => $("hTitle").focus(), 0);
-  }
-  let cCert = null;
-  function certState() { const f = $("hCert").files[0]; $("hCertState").textContent = f ? "새 이미지: " + f.name : (cCert ? "상장 이미지가 등록돼 있어요" : ""); $("hCertRm").hidden = !(f || cCert); }
-  $("hCert").onchange = certState;
-  $("hCertRm").onclick = () => { $("hCert").value = ""; cCert = null; certState(); };
-  $("addCareer").onclick = () => openCareer(null);
-  $("ccancel").onclick = () => $("cdlg").close();
-  $("cdel").onclick = async () => {
-    if (!cEdit) return;
-    if (!cArm) { cArm = true; $("cdel").textContent = "한 번 더 누르면 삭제"; return; }
-    try { await careerCol.doc(cEdit.id).delete(); $("cdlg").close(); } catch (e) { $("cErr").textContent = errText(e); $("cErr").hidden = false; }
-  };
-  $("cform").addEventListener("submit", async (e) => {
-    e.preventDefault(); $("csave").disabled = true;
-    const data = { group: $("hGroup").value, period: $("hPeriod").value.trim(), title: $("hTitle").value.trim(), org: $("hOrg").value.trim(), note: $("hNote").value.trim(), updatedAt: Date.now() };
-    try {
-      const cf = $("hCert").files[0];
-      if (cf) { if (!assets) throw new Error("이미지를 올릴 권한이 없어요."); $("csave").textContent = "업로드 중…"; data.cert = await uploadOne(cf); }
-      else data.cert = cCert || null;
-      if (cEdit) await careerCol.doc(cEdit.id).update(data); else await careerCol.doc().set({ ...data, createdAt: Date.now() });
-      $("cdlg").close(); $("csave").textContent = "저장";
-    } catch (err) { $("cErr").textContent = errText(err); $("cErr").hidden = false; $("csave").disabled = false; $("csave").textContent = "저장"; }
-  });
 
   // ---------- lightbox ----------
   let lb = null;
@@ -1221,33 +813,24 @@ window.claude={use:function(n){return Promise.resolve(n==="db"?db:null)}};})();
   });
 
   // ---------- boot ----------
+  // 내용은 data.js(window.SITE)에서 읽는다.
+  const pics = (list, part) => (Array.isArray(list) ? list : []).filter(Boolean).map(src => part ? { src, part } : { src });
+  const extra = (x, parts) => { x = x || {}; const out = x.cover ? [{ src: x.cover, part: "cover" }] : []; for (const k of parts) out.push(...pics(x[k], k)); return out; };
+  const SITE = window.SITE;
+  if (!SITE) failed = true;
+  else {
+    profile = { ...(SITE.profile || {}) };
+    items = (SITE.works || []).map((w, i) => ({
+      id: String(w.id || "w" + (i + 1)),
+      name: w.name || "", source: w.project || "", category: w.category || "", color: w.color || "", year: w.year || null,
+      desc: w.desc || "", fabric: w.fabric || "",
+      images: pics(w.photos),
+      illust: extra(w.illustration, ["set", "top", "bottom"]), illustLabels: (w.illustration || {}).labels,
+      clo: extra(w.pattern, ["top", "bottom", "pattern"]), cloLabels: (w.pattern || {}).labels,
+    }));
+    career = (SITE.career || []).map(c => ({ ...c, cert: c.cert ? { src: c.cert } : null }));
+  }
   renderAll();
-  (async () => {
-    const use = window.claude && window.claude.use ? window.claude.use.bind(window.claude) : null;
-    if (!use) { loaded = true; noDb = true; renderAll(); return; }
-    const timer = setTimeout(() => { if (!loaded) { failed = true; renderAll(); } }, 10000);
-    db = await use("db");
-    if (!db) { clearTimeout(timer); loaded = true; noDb = true; renderAll(); return; }
-    use("assets").then(a => { assets = a; renderAll(); }, () => {});
-    works = db.collection("products");
-    careerCol = db.collection("career");
-    profileRef = db.doc("site/profile");
-    let got = 0; const ready = () => { if (++got >= 3) { clearTimeout(timer); loaded = true; } };
-    let w1 = false, w2 = false, w3 = false;
-    works.onSnapshot((snap) => {
-      items = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      if (!w1) { w1 = true; ready(); }
-      if (lb) drawLb(); renderAll();
-    }, () => { clearTimeout(timer); if (!loaded) { failed = true; renderAll(); } });
-    careerCol.onSnapshot((snap) => {
-      career = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (!w2) { w2 = true; ready(); } renderAll();
-    }, () => { if (!w2) { w2 = true; ready(); renderAll(); } });
-    profileRef.onSnapshot((snap) => {
-      profile = snap.exists ? { ...snap.data() } : {};
-      if (!w3) { w3 = true; ready(); } renderAll();
-    }, () => { if (!w3) { w3 = true; ready(); renderAll(); } });
-  })();
 })();
 </script>
 
